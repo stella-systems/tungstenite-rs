@@ -1,3 +1,8 @@
+# 0.28.0 with a stella-systems patch
+* Release the write buffer once it has been written out if a message grew it past twice
+  `write_buffer_size` (or 8 KiB), instead of keeping it until the connection closes
+  (snapview/tungstenite-rs#585, ported onto 0.28.0).
+
 # 0.28.0
 * Reduce `Error` size 136 -> **32** by boxing internals of `Error::Http`, `Error::WriteBufferFull`,
   `ProtocolError::InvalidHeader`, `TlsError::Native`, `TlsError::Rustls`.
